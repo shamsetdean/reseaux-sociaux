@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Icônes : Lucide (https://lucide.dev), licence ISC -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les réseaux sociaux des collectivités : le guide animé</title>
+<meta name="description" content="Guide animé pour les collectivités : comptes officiels, modération des commentaires, expression de l'opposition, droit de réponse et obligations des agents en ligne.">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://shamsetdean.github.io/reseaux-sociaux/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://shamsetdean.github.io/reseaux-sociaux/">
+<meta property="og:title" content="Les réseaux sociaux des collectivités : le guide animé">
+<meta property="og:description" content="Comptes officiels, modération, opposition, agents. Tout est sourcé, rien n'est inventé.">
+<meta property="og:image" content="https://shamsetdean.github.io/reseaux-sociaux/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Les réseaux sociaux des collectivités, guide animé, avec une bulle de discussion dorée">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Les réseaux sociaux des collectivités : le guide animé">
+<meta name="twitter:description" content="Comptes officiels, modération, opposition, agents. Tout est sourcé, rien n'est inventé.">
+<meta name="twitter:image" content="https://shamsetdean.github.io/reseaux-sociaux/og-image.png">
+<style>
+  :root{
+    --ink:#14213d; --paper:#fbf8f1; --accent:#e4572e; --teal:#1b998b;
+    --gold:#f3a712; --soft:#e9e4d8; --muted:#5b6478; --white:#ffffff;
+    --navh:52px; --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+  a{color:var(--teal)}
+  img,svg{display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  svg.ico{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  section[id],footer[id]{scroll-margin-top:calc(var(--navh) + 8px)}
+
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+  .right button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .2s}
+  .skip:focus{top:12px}
+  .hint-kbd{font-size:.82rem;color:var(--muted);margin-top:10px}
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--gold),var(--teal));z-index:60}
+
+  /* Navigation */
+  nav{position:sticky;top:0;height:var(--navh);background:rgba(251,248,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft);z-index:50}
+  nav .wrap{height:100%;display:flex;align-items:center;gap:20px;overflow-x:auto;white-space:nowrap;font-size:.88rem;scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav a{text-decoration:none;color:var(--muted);font-weight:600;position:relative;padding:4px 0}
+  nav a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--accent);transition:width .3s}
+  nav a:hover,nav a.active{color:var(--ink)}
+  nav a.active::after,nav a:hover::after{width:100%}
+
+  /* Hero */
+  header.hero{min-height:92vh;display:flex;flex-wrap:wrap;align-content:center;align-items:center;position:relative;overflow:hidden;background:var(--ink);color:var(--paper);padding:80px 0}
+  .hero .wrap{position:relative;z-index:2;flex:1 1 100%;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;width:100%}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .shield-box{display:none}}
+  .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:4px 14px;border-radius:999px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+  .hero h1{font-size:clamp(2.3rem,5.4vw,4.3rem);margin:20px 0 16px}
+  .hero h1 .typed{color:var(--gold);border-right:3px solid var(--gold);padding-right:4px;animation:caret 1s step-end infinite}
+  @keyframes caret{50%{border-color:transparent}}
+  .hero p{max-width:560px;font-size:1.12rem;opacity:.9}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--white);padding:14px 24px;border-radius:12px;text-decoration:none;font-weight:700;border:none;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(228,87,46,.35)}
+  .hero .btn{margin-top:30px}
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+  .brand{position:absolute;top:22px;left:max(24px,calc((100% - 1080px) / 2 + 24px));z-index:3;display:flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;opacity:0;animation:slidein .5s .1s ease forwards}
+  .brand-mark{width:38px;height:38px;transition:transform .4s}
+  .brand:hover .brand-mark{transform:rotate(-6deg) scale(1.06)}
+  .brand span{display:flex;flex-direction:column;line-height:1.05}
+  .brand b{font-family:Georgia,serif;font-size:1.15rem;letter-spacing:.02em}
+  .brand small{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+  @media(max-width:860px){.brand{position:relative;top:auto;left:auto;margin:0 24px 18px}}
+  .socials{position:absolute;top:24px;right:max(24px,calc((100% - 1080px) / 2 + 24px));z-index:3;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;max-width:calc(100% - 48px)}
+  .socials a{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--paper);text-decoration:none;border:1px solid rgba(251,248,241,.22);padding:6px 12px;border-radius:999px;opacity:0;animation:slidein .5s ease forwards;transition:background .25s,border-color .25s,transform .25s,color .25s}
+  .socials a svg.ico{width:14px;height:14px;transition:transform .4s}
+  .socials a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:translateY(-2px)}
+  .socials a:hover svg.ico{transform:scale(1.2) rotate(-8deg)}
+  .socials a:nth-of-type(1){animation-delay:.2s}.socials a:nth-of-type(2){animation-delay:.3s}.socials a:nth-of-type(3){animation-delay:.4s}.socials a:nth-of-type(4){animation-delay:.5s}.socials a:nth-of-type(5){animation-delay:.6s}
+  @keyframes slidein{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  @media(max-width:860px){.socials{position:relative;top:auto;right:auto;justify-content:flex-start;padding:0 24px;margin-bottom:24px;max-width:none}}
+  .bits{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .bit{position:absolute;top:-40px;font-family:"Courier New",monospace;color:var(--teal);opacity:.3;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh)}}
+  .shield-box{display:flex;justify-content:center}
+  .shield{width:100%;max-width:320px;animation:float 5s ease-in-out infinite}
+  .shield .draw{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.4s .3s ease forwards}
+  .shield .lock{transform-origin:100px 125px;animation:pop .6s 2.2s both cubic-bezier(.3,1.6,.6,1)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;width:26px;height:42px;border:2px solid rgba(251,248,241,.5);border-radius:14px}
+  .scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.6s infinite}
+  @keyframes wheel{to{transform:translateY(14px);opacity:0}}
+
+  /* Sections */
+  section{padding:96px 0;border-bottom:1px solid var(--soft);position:relative}
+  section:nth-of-type(even){background:#f5f1e6}
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+  section h2{font-size:clamp(1.8rem,3.8vw,2.7rem);margin:8px 0 16px}
+  .lead{font-size:1.08rem;color:var(--muted);max-width:740px}
+  .ref{display:inline-block;margin-top:8px;font-size:.78rem;background:var(--soft);padding:2px 9px;border-radius:6px;color:var(--ink)}
+  .grid{display:grid;gap:18px;margin-top:36px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.g3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.g3,.g2{grid-template-columns:1fr}section{padding:70px 0}}
+
+  /* Apparition échelonnée */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+  .reveal.on{opacity:1;transform:none}
+
+  /* Frise */
+  .tl{background:var(--white);border-radius:var(--radius);padding:24px;border-top:6px solid var(--c,var(--teal));box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .tl .yr{font-family:Georgia,serif;font-size:2.2rem;color:var(--c,var(--teal));line-height:1}
+  .tl b{display:block;margin:10px 0 6px}
+
+  /* Inclinaison au survol */
+  .tilt{transition:transform .2s ease;transform-style:preserve-3d;will-change:transform}
+
+  /* Détecteur */
+  .chip{background:var(--white);border:2px solid var(--soft);border-radius:14px;padding:18px;cursor:pointer;font-weight:600;transition:border-color .25s,background .25s,transform .25s;user-select:none;height:100%}
+  .chip .who{display:inline-block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px;display:block}
+  .chip:hover{transform:translateY(-3px);border-color:var(--ink)}
+  .chip .ans{display:block;font-weight:400;font-size:.9rem;margin-top:0;max-height:0;opacity:0;overflow:hidden;transition:all .4s}
+  .chip.open .ans{max-height:160px;opacity:1;margin-top:10px}
+  .chip.yes.open{border-color:var(--teal);background:#e8f6f4}
+  .chip.no.open{border-color:var(--gold);background:#fdf3de}
+  .chip.open{animation:shake .4s}
+  @keyframes shake{25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+
+  /* Cartes retournables : hauteur commune, pas de débordement */
+  .flip{perspective:1000px;cursor:pointer;min-height:240px}
+  .flip-in{display:grid;height:100%;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+  .flip.turned .flip-in{transform:rotateY(180deg)}
+  .face{grid-area:1/1;border-radius:var(--radius);padding:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+  .front{background:var(--ink);color:var(--paper)}
+  .front .num{font-family:Georgia,serif;font-size:2.6rem;color:var(--gold);line-height:1}
+  .front h3{font-size:1.25rem;margin-top:10px}
+  .front small{opacity:.6;margin-top:12px;display:flex;align-items:center;gap:6px}
+  .back{background:var(--teal);color:var(--white);transform:rotateY(180deg);font-size:.95rem}
+
+  /* Check-list */
+  .check{display:grid;gap:12px;margin-top:34px}
+  .item{display:flex;gap:16px;align-items:flex-start;background:var(--white);border-radius:14px;padding:18px 20px;cursor:pointer;border:2px solid transparent;transition:border-color .25s,transform .25s}
+  .item:hover{border-color:var(--soft);transform:translateX(6px)}
+  .box{width:30px;height:30px;margin-top:2px;border:2.5px solid var(--ink);border-radius:8px;flex:none;display:grid;place-items:center;transition:all .25s}
+  .box svg{width:18px;height:18px;stroke:var(--white);stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .1s}
+  .item.done .box{background:var(--teal);border-color:var(--teal);transform:scale(1.1)}
+  .item.done .box svg{stroke-dashoffset:0}
+  .item.done h3{text-decoration:line-through;text-decoration-color:var(--teal)}
+  .item h3{font-family:inherit;font-size:1.04rem}
+  .item p{font-size:.92rem;color:var(--muted)}
+  .meter{margin-top:24px;background:var(--soft);border-radius:999px;height:16px;overflow:hidden}
+  .meter div{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .5s;background-size:200% 100%;animation:shine 3s linear infinite}
+  @keyframes shine{to{background-position:-200% 0}}
+  .meter-label{font-weight:700;margin-top:8px}
+
+  /* Cartes génériques */
+  .card{background:var(--white);border-radius:var(--radius);padding:26px;box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .card h3{display:flex;gap:12px;align-items:center;margin-bottom:14px;font-size:1.2rem}
+  .card h3 .ico{color:var(--accent)}
+  .list{list-style:none}
+  .list li{padding:9px 0 9px 26px;position:relative;border-bottom:1px dashed var(--soft)}
+  .list li:last-child{border:none}
+  .list li::before{content:"";position:absolute;left:4px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+
+  /* Orbite DPO */
+  .orbit-zone{display:flex;align-items:center;justify-content:center;height:100%;padding:40px 0;overflow:hidden}
+  .orbit{position:relative;width:min(calc(100% - 100px),320px);aspect-ratio:1}
+  .orbit .track{position:absolute;inset:12%;border:2px dashed rgba(20,33,61,.18);border-radius:50%}
+  .orbit .core{position:absolute;inset:33%;border-radius:50%;background:var(--accent);color:var(--white);display:grid;place-items:center;font-family:Georgia,serif;font-size:1.5rem;font-weight:700;animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(228,87,46,.4)}100%{box-shadow:0 0 0 26px rgba(228,87,46,0)}}
+  .ring{position:absolute;inset:0;animation:spin 32s linear infinite}
+  .sat{position:absolute;width:0;height:0;animation:spin 32s linear infinite reverse}
+  .sat span{position:absolute;transform:translate(-50%,-50%);background:var(--ink);color:var(--paper);font-size:.76rem;font-weight:600;padding:6px 10px;border-radius:10px;white-space:nowrap}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .types .type{background:var(--soft);border-radius:14px;padding:18px;height:100%}
+  .type b{display:block;color:var(--accent);margin-bottom:4px}
+  .warn{margin-top:22px;background:#fdf3de;border-left:6px solid var(--gold);padding:18px 20px;border-radius:10px}
+
+  /* Parcours pour devenir DPO */
+  .path{position:relative;margin-top:40px;padding-left:56px}
+  .path .line{position:absolute;left:21px;top:10px;bottom:10px;width:4px;background:var(--soft);border-radius:2px;overflow:hidden}
+  .path .line i{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(var(--teal),var(--gold),var(--accent));transition:height .2s linear}
+  .step{position:relative;background:var(--white);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px;box-shadow:0 6px 20px rgba(20,33,61,.06)}
+  .step:last-child{margin-bottom:0}
+  .step .dot{position:absolute;left:-48px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--white);border:3px solid var(--soft);display:grid;place-items:center;font-weight:800;font-size:.9rem;transition:all .4s}
+  .step.lit .dot{background:var(--teal);border-color:var(--teal);color:var(--white);transform:scale(1.12)}
+  .step h3{font-size:1.15rem;margin-bottom:6px}
+  .bars{display:grid;gap:10px;margin-top:14px}
+  .bar{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:.9rem}
+  @media(max-width:520px){.bar{grid-template-columns:100px 1fr 44px}}
+  .bar .track2{height:14px;background:var(--soft);border-radius:999px;overflow:hidden}
+  .bar .fill{height:100%;width:0;border-radius:999px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .bar b{text-align:right}
+
+  /* Jeu peut / ne peut pas */
+  .game{margin-top:34px;background:var(--white);border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(20,33,61,.08)}
+  .game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-weight:600;font-size:.9rem}
+  .stmt{font-family:Georgia,serif;font-size:1.35rem;margin:20px 0;min-height:3.4em;display:flex;align-items:center;transition:opacity .25s,transform .25s}
+  .stmt.out{opacity:0;transform:translateX(-30px)}
+  .game-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gbtn{border:none;border-radius:12px;padding:16px;font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s}
+  .gbtn:hover:not([disabled]){transform:translateY(-2px)}
+  .gbtn[disabled]{opacity:.55;cursor:default}
+  .gbtn.can{background:#e8f6f4;color:#0f6b61}
+  .gbtn.cannot{background:#fde8e2;color:#a23a1b}
+  .gfeed{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);display:none}
+  .gfeed.show{display:block;animation:fadeup .35s}
+  @keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
+  .piles{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  @media(max-width:640px){.piles,.game-btns{grid-template-columns:1fr}}
+  .pile{border-radius:14px;padding:16px;min-height:80px}
+  .pile h4{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .pile.can{background:#e8f6f4} .pile.cannot{background:#fde8e2}
+  .pile div{font-size:.86rem;padding:6px 0;border-bottom:1px dashed rgba(20,33,61,.12);animation:fadeup .4s}
+
+  /* Droits */
+  .rights{margin-top:30px;display:grid;gap:10px}
+  .right{background:var(--white);border-radius:14px;overflow:hidden;border:2px solid transparent;transition:border-color .3s}
+  .right.open{border-color:var(--teal)}
+  .right button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;box-sizing:border-box;padding:18px 22px;font-weight:700}
+  .right .plus{transition:transform .3s;font-size:1.5rem;line-height:1;color:var(--accent)}
+  .right.open .plus{transform:rotate(45deg)}
+  .right .body{max-height:0;overflow:hidden;transition:max-height .4s,padding .4s;padding:0 22px;color:var(--muted)}
+  .right.open .body{max-height:240px;padding-bottom:18px}
+  .delay{display:flex;align-items:center;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .delay .pill{background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-weight:700}
+  .delay .pill.alt{background:var(--gold);color:var(--ink)}
+
+  /* Chrono 72 h */
+  .alarm{margin-top:34px;background:var(--ink);color:var(--paper);border-radius:22px;padding:34px;display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:center}
+  @media(max-width:720px){.alarm{grid-template-columns:1fr;text-align:center}.alarm .steps3{text-align:left}}
+  .clock{width:190px;height:190px;margin:0 auto;position:relative}
+  .clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .clock .val{position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,serif;font-size:2.3rem;color:var(--gold)}
+  .alarm.ringing .clock{animation:shake .3s 3}
+  .steps3{display:grid;gap:10px;margin:16px 0}
+  .steps3 div{background:rgba(255,255,255,.08);padding:12px 14px;border-radius:10px}
+  .alarm .ref{background:rgba(255,255,255,.12);color:inherit}
+
+  /* Sanctions */
+  .lvl{border-radius:var(--radius);padding:24px;color:var(--white);height:100%}
+  .lvl .big{font-family:Georgia,serif;font-size:2.1rem;display:block;line-height:1.1;margin-bottom:8px}
+  .counter{font-variant-numeric:tabular-nums}
+
+  /* Quiz */
+  .quiz{margin-top:30px;background:var(--white);border-radius:22px;padding:32px;box-shadow:0 10px 30px rgba(20,33,61,.08);position:relative;overflow:hidden}
+  .q-head{display:flex;justify-content:space-between;color:var(--muted);font-weight:600;font-size:.9rem}
+  .q-bar{height:6px;background:var(--soft);border-radius:999px;margin-top:10px;overflow:hidden}
+  .q-bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+  .q-text{font-family:Georgia,serif;font-size:1.4rem;margin:18px 0 20px}
+  .opts{display:grid;gap:10px}
+  .opt{text-align:left;background:var(--paper);border:2px solid var(--soft);border-radius:12px;padding:14px 16px;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+  .opt:hover:not([disabled]){border-color:var(--ink);transform:translateX(4px)}
+  .opt.good{background:#e8f6f4;border-color:var(--teal)}
+  .opt.bad{background:#fde8e2;border-color:var(--accent);animation:shake .3s 2}
+  .explain{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);display:none}
+  .explain.show{display:block;animation:fadeup .35s}
+  .quiz .btn{margin-top:18px}
+  .score{text-align:center}
+  .score .big{font-family:Georgia,serif;font-size:4rem;color:var(--accent)}
+  .confetti{position:absolute;top:-12px;width:9px;height:14px;animation:drop 2.6s ease-in forwards;pointer-events:none}
+  @keyframes drop{to{transform:translateY(520px) rotate(720deg);opacity:0}}
+
+  /* Pied de page */
+  footer{background:var(--ink);color:var(--paper);padding:80px 0 40px}
+  footer h2{font-size:1.9rem;margin-bottom:20px}
+  footer ol{padding-left:22px;display:grid;gap:10px;font-size:.9rem}
+  footer a{color:var(--gold);word-break:break-all}
+  .legal{margin-top:50px;padding-top:18px;border-top:1px solid rgba(251,248,241,.12);font-size:.78rem;opacity:.65;transition:opacity .3s}
+  .legal:hover,.legal[open]{opacity:.9}
+  .legal summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+  .legal summary::-webkit-details-marker{display:none}
+  .legal summary::after{content:"+";font-size:1rem;line-height:1;transition:transform .3s}
+  .legal[open] summary::after{transform:rotate(45deg)}
+  .legal-body{margin-top:12px;display:grid;gap:8px;max-width:820px;line-height:1.55;animation:fadeup .35s}
+  .legal-body a{word-break:normal}
+  .legal-ref{opacity:.7;font-style:italic}
+  .bottom{margin-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;opacity:.7}
+  #toTop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--white);border:none;cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(20px);transition:all .3s;z-index:55}
+  #toTop.show{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .shield .draw{stroke-dashoffset:0}
+  }
+
+  .hero-ico .draw{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.4s .3s ease forwards}
+  .hero-ico .pop{transform-box:fill-box;transform-origin:center;animation:pop .6s 1.8s both cubic-bezier(.3,1.6,.6,1)}
+  .hero-ico .float2{animation:float 3s ease-in-out infinite}
+
+  .hero-ico .typing circle{animation:typing 1.4s ease-in-out infinite}
+  .hero-ico .typing .t2{animation-delay:.2s}.hero-ico .typing .t3{animation-delay:.4s}
+  @keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+  .who{margin-top:30px;background:var(--white);border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(20,33,61,.08)}
+  .who-row label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem}
+  .who-row select{font:inherit;padding:12px 14px;border-radius:10px;border:2px solid var(--soft);background:var(--paper);max-width:100%}
+  .who-out{margin-top:20px;padding:18px 20px;border-radius:14px;font-size:1.02rem;animation:fadeup .35s;background:#fdf3de;border-left:6px solid var(--gold)}
+  .who-out b{display:block;font-family:Georgia,serif;font-size:1.3rem;margin-bottom:6px}
+  .who-out ul{margin:8px 0 0 18px}.who-out li{margin:4px 0}
+  .who-out .ref{display:inline-block;margin-top:8px}
+  .warn a{color:inherit;font-weight:700}
+  @media (prefers-reduced-motion:reduce){.hero-ico .typing circle{animation:none}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#bases">Aller au contenu</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="bits" id="bits" aria-hidden="true"></div>
+  <a class="brand" href="#" aria-label="RÉSEAUX SOCIAUX et collectivités, haut de page"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fbf8f1" fill-opacity=".08" stroke="rgba(251,248,241,.25)"/><path d="M10 14 h36 a6 6 0 0 1 6 6 v18 a6 6 0 0 1 -6 6 h-20 l-10 9 v-9 h-6 a6 6 0 0 1 -6 -6 v-18 a6 6 0 0 1 6 -6 z" fill="none" stroke="#f3a712" stroke-width="3" stroke-linejoin="round"/><circle cx="19" cy="29" r="3" fill="#f3a712"/><circle cx="28" cy="29" r="3" fill="#f3a712"/><circle cx="37" cy="29" r="3" fill="#f3a712"/></svg><span><b>RÉSEAUX SOCIAUX</b><small>Collectivités</small></span></a>
+  <div class="socials" aria-label="Réseaux sociaux">
+    <a href="https://www.linkedin.com/in/shamsguettaf/" target="_blank" rel="noopener" aria-label="LinkedIn (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01" />
+  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+  <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+  <rect width="20" height="14" x="2" y="6" rx="2" /></svg>LinkedIn</a>
+    <a href="https://github.com/shamsetdean" target="_blank" rel="noopener" aria-label="GitHub (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg>GitHub</a>
+    <a href="https://x.com/shamsetdean" target="_blank" rel="noopener" aria-label="X (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" /></svg>X</a>
+    <a href="https://www.instagram.com/shamsetdean" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" />
+  <circle cx="12" cy="13" r="3" /></svg>Instagram</a>
+    <a href="https://www.facebook.com/shamsetdean" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0" />
+  <circle cx="10" cy="8" r="5" />
+  <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></svg>Facebook</a>
+  </div>
+  <div class="wrap">
+    <div>
+      <span class="tag">Guide animé pour les collectivités territoriales</span>
+      <h1><span class="sr-only">Les réseaux sociaux des collectivités, expliqués simplement</span><span aria-hidden="true">Les réseaux sociaux,<br><span class="typed" id="typed"></span></span></h1>
+      <p>Ce qu'engage un compte officiel, comment modérer les commentaires, quelle place pour l'opposition, et ce que les agents peuvent publier. Chaque point renvoie aux textes et aux décisions de justice.</p>
+      <a class="btn" href="#bases">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        Commencer la visite
+      </a>
+    </div>
+    <div class="shield-box" aria-hidden="true"><svg class="shield hero-ico" viewBox="0 0 64 64"><g transform="translate(2 1)"><path class="draw" d="M6 8 h34 a6 6 0 0 1 6 6 v18 a6 6 0 0 1 -6 6 h-20 l-9 8 v-8 h-5 a6 6 0 0 1 -6 -6 v-18 a6 6 0 0 1 6 -6 z" fill="#183a52" stroke="#f3a712" stroke-width="2" stroke-linejoin="round"/><g class="typing"><circle class="t1" cx="15" cy="23" r="2.6" fill="#f3a712"/><circle class="t2" cx="23" cy="23" r="2.6" fill="#1b998b"/><circle class="t3" cx="31" cy="23" r="2.6" fill="#e4572e"/></g></g></svg></div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</header>
+
+<nav><div class="wrap"><a href="#bases">Les bases</a><a href="#commentaire">Un commentaire ?</a><a href="#moderation">Modération</a><a href="#opposition">Opposition</a><a href="#reponse">Droit de réponse</a><a href="#agents">Agents</a><a href="#jeu">Conforme ou pas</a><a href="#quiz">Quiz</a><a href="#sources">Sources</a><a href="#mentions">Mentions légales</a></div></nav>
+
+<section id="bases"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 1</span>
+    <h2>Un compte officiel, c'est un service public</h2>
+    <p class="lead">Pour le Conseil d'État, tout compte institutionnel ouvert sur un réseau social par une collectivité territoriale, géré par elle ou sous son contrôle, participe à la mission de service public de l'information locale. Ce qui s'y publie engage donc la collectivité.</p>
+    <span class="ref">Conseil d'État ; Cour de justice de l'Union européenne</span>
+  </div>
+  <div class="grid g3">
+    <div class="tl reveal tilt" style="--c:var(--teal)"><div class="yr">Compte de la collectivité</div><b>Service public</b><p>Le compte institutionnel participe au service public de l'information locale. Les décisions prises pour le gérer relèvent du juge administratif.</p><span class="ref">CE, avis, 26 mars 2025, n° 499924</span></div>
+    <div class="tl reveal tilt" style="--c:var(--gold);--d:.12s"><div class="yr">Compte personnel d'un élu</div><b>Pas un service public</b><p>Même s'il affiche la qualité d'élu ou le mandat exécutif de son titulaire, il ne participe pas à cette mission. Sa gestion ne relève pas du juge administratif.</p><span class="ref">CE, avis, 26 mars 2025, n° 499924</span></div>
+    <div class="tl reveal tilt" style="--c:var(--accent);--d:.24s"><div class="yr">Données des visiteurs</div><b>Responsabilité partagée</b><p>L'administrateur d'une page Facebook est responsable, conjointement avec Facebook, du traitement des données des visiteurs de sa page.</p><span class="ref">CJUE, 5 juin 2018, C-210/16</span></div>
+  </div>
+  <div class="warn reveal"><b>Période électorale :</b> les règles de la communication institutionnelle s'appliquent aussi aux réseaux sociaux de la collectivité. Voir le guide <a href="https://shamsetdean.github.io/communication-electorale/" target="_blank" rel="noopener">communication en période électorale</a>.</div>
+</div></section>
+<section id="commentaire"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 2</span>
+    <h2>Un commentaire pose problème : que faire ?</h2>
+    <p class="lead">Choisissez le type de commentaire publié sous une publication de la collectivité. L'outil rappelle ce que disent les textes.</p>
+    <span class="ref">Loi n° 82-652 du 29 juillet 1982, art. 93-3 ; CGFP, art. L134-5</span>
+  </div>
+  <div class="who reveal">
+    <div class="who-row">
+      <label>Le commentaire est...
+        <select id="cmT">
+          <option value="critique">Une critique, même vive, de l'action de la collectivité</option>
+          <option value="injure">Une injure ou une diffamation visant un agent ou un élu</option>
+          <option value="haine">Un appel à la haine ou à la violence</option>
+          <option value="perso">La publication de l'adresse ou du téléphone d'un tiers</option>
+          <option value="menace">Une menace contre une personne</option>
+        </select></label>
+    </div>
+    <div class="who-out" id="cmOut" aria-live="polite"></div>
+    <p class="hint-kbd">Cet outil résume les textes cités en sources. Il ne remplace pas l'avis d'un juriste.</p>
+  </div>
+</div></section>
+<section id="moderation"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 3</span>
+    <h2>Modérer : une responsabilité, pas une option</h2>
+    <p class="lead">Celui qui anime un espace de commentaires peut voir sa responsabilité pénale engagée pour les messages des internautes. La loi lui offre une protection, à une condition : réagir vite.</p>
+  </div>
+  <div class="rights">
+    <div class="right reveal"><button>La règle de l'article 93-3<span class="plus">+</span></button><div class="body">Pour un message d'internaute qui n'a pas été relu avant sa mise en ligne, la responsabilité pénale du directeur de la publication n'est pas engagée s'il n'avait pas effectivement connaissance du message avant sa mise en ligne, ou si, dès qu'il en a eu connaissance, il a agi promptement pour le retirer. <span class="ref">Loi n° 82-652 du 29 juillet 1982, art. 93-3</span></div></div>
+    <div class="right reveal"><button>Le créateur ou l'animateur d'une page<span class="plus">+</span></button><div class="body">Le Conseil constitutionnel a admis que le créateur ou l'animateur d'un site puisse être poursuivi comme producteur, à condition qu'il ait eu connaissance du message avant sa mise en ligne ou qu'il ne l'ait pas retiré promptement après en avoir eu connaissance. <span class="ref">Conseil constitutionnel, décision n° 2011-164 QPC du 16 septembre 2011</span></div></div>
+    <div class="right reveal"><button>Un précédent européen<span class="plus">+</span></button><div class="body">La Cour européenne des droits de l'homme a jugé conforme à la liberté d'expression la condamnation d'un élu local qui n'avait pas supprimé promptement des commentaires haineux publiés par des tiers sur le mur de son compte Facebook. <span class="ref">CEDH, Grande Chambre, Sanchez c. France, 15 mai 2023, n° 45581/15</span></div></div>
+    <div class="right reveal"><button>Signaler aux autorités<span class="plus">+</span></button><div class="body">Un contenu illicite public peut être signalé sur la plateforme PHAROS du ministère de l'Intérieur, sur internet-signalement.gouv.fr. Si l'équipe estime le contenu illicite, le signalement est transmis aux services compétents. <span class="ref">Service-public.fr</span></div></div>
+  </div>
+  <div class="check" id="check">
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Publier une charte de modération</h3><p>Des services publics publient une charte qui annonce les règles : par exemple la préfecture de la Moselle ou le département de la Manche.</p><span class="ref">Pratique observée</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Annoncer le mode de modération</h3><p>Ces chartes précisent que la modération se fait a posteriori, c'est-à-dire après la mise en ligne.</p><span class="ref">Pratique observée</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Consulter les commentaires régulièrement</h3><p>L'exonération prévue par la loi suppose d'agir promptement dès qu'un message illicite est connu.</p><span class="ref">Loi du 29 juillet 1982, art. 93-3</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Faire une capture avant de supprimer</h3><p>Conserver la preuve permet ensuite un signalement ou une plainte.</p><span class="ref">CNCDH, haine en ligne</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Signaler les contenus illicites</h3><p>Sur internet-signalement.gouv.fr (PHAROS).</p><span class="ref">Service-public.fr</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Informer les visiteurs sur leurs données</h3><p>La collectivité est coresponsable, avec la plateforme, des données des visiteurs de sa page.</p><span class="ref">CJUE, C-210/16</span></div></div>
+  </div>
+  <div class="meter"><div id="meterBar"></div></div>
+  <p class="meter-label" id="meterLabel" aria-live="polite">0 % de la check-list cochée</p>
+</div></section>
+<section id="opposition"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 4</span>
+    <h2>Et l'opposition sur les réseaux ?</h2>
+    <p class="lead">Dans les communes de 1 000 habitants et plus, lorsque la commune diffuse des informations générales sur les réalisations et la gestion du conseil municipal, un espace est réservé à l'expression des élus qui n'appartiennent pas à la majorité. Le juge a appliqué cette règle aux supports numériques, avec des nuances selon le réseau.</p>
+    <span class="ref">CGCT, art. L2121-27-1</span>
+    <p class="hint-kbd">Au clavier : touche Tab pour passer d'une carte à l'autre, Entrée ou Espace pour la retourner.</p>
+  </div>
+  <div class="grid g2">
+    <div class="flip reveal"><div class="flip-in"><div class="face front"><span class="num">01</span><h3>Le site internet</h3><small>Retourner la carte</small></div><div class="face back">La mise en ligne du bulletin, ou la reprise de son contenu dans une rubrique du site, relève du même régime. <span class="ref">CAA Versailles, 17 avril 2009, n° 06VE00222 ; CE, 14 avril 2022</span></div></div></div>
+    <div class="flip reveal" style="--d:.08s"><div class="flip-in"><div class="face front"><span class="num">02</span><h3>La page Facebook</h3><small>Retourner la carte</small></div><div class="face back">Une page qui contient des informations sur les réalisations et la gestion du conseil municipal a été qualifiée de bulletin d'information générale. <span class="ref">TA Montreuil, 2 juin 2015 ; CAA Lyon, 26 juin 2018</span></div></div></div>
+    <div class="flip reveal" style="--d:.16s"><div class="flip-in"><div class="face front"><span class="num">03</span><h3>Le compte X (Twitter)</h3><small>Retourner la carte</small></div><div class="face back">Le juge a estimé que ses caractéristiques techniques font obstacle à la réservation d'un espace propre aux élus minoritaires. <span class="ref">TA Cergy-Pontoise, 13 décembre 2018, n° 1611384</span></div></div></div>
+    <div class="flip reveal"><div class="flip-in"><div class="face front"><span class="num">04</span><h3>Instagram et TikTok</h3><small>Retourner la carte</small></div><div class="face back">Selon le Gouvernement, comme pour X, leurs caractéristiques techniques semblent empêcher un espace propre, sous réserve de l'appréciation du juge. <span class="ref">Réponse ministérielle AN n° 10303, JO du 24 octobre 2023</span></div></div></div>
+  </div>
+</div></section>
+<section id="reponse"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 5</span>
+    <h2>Le droit de réponse en ligne</h2>
+    <p class="lead">Toute personne nommée ou désignée dans un service de communication au public en ligne dispose d'un droit de réponse. La collectivité peut le recevoir, comme elle peut l'exercer.</p>
+  </div>
+  <div class="grid g3">
+    <div class="tl reveal tilt" style="--c:var(--teal)"><div class="yr">3 mois</div><b>Pour demander</b><p>La demande est présentée au plus tard trois mois après la mise à disposition du public du message qui la justifie.</p><span class="ref">LCEN, art. 1-1, III</span></div>
+    <div class="tl reveal tilt" style="--c:var(--gold);--d:.12s"><div class="yr">3 jours</div><b>Pour insérer</b><p>Le directeur de la publication insère la réponse dans les trois jours de sa réception, sous peine d'une amende de 3 750 euros. La réponse est gratuite.</p><span class="ref">LCEN, art. 1-1, III</span></div>
+    <div class="tl reveal tilt" style="--c:var(--accent);--d:.24s"><div class="yr">Même longueur</div><b>Une réponse mesurée</b><p>La réponse est limitée à la longueur du message qui l'a provoquée, et à 200 lignes au plus. La demande est adressée par lettre recommandée avec accusé de réception ou par un moyen garantissant l'identité du demandeur.</p><span class="ref">Décret n° 2007-1527 du 24 octobre 2007</span></div>
+  </div>
+  <div class="warn reveal"><b>Sur une page ouverte aux commentaires :</b> la procédure du décret ne peut pas être engagée lorsque les utilisateurs peuvent, du fait de la nature du service, formuler directement leurs observations sur le message qui les met en cause. <span class="ref">Décret n° 2007-1527, art. 1</span></div>
+</div></section>
+<section id="agents"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 6</span>
+    <h2>Les agents sur leurs propres comptes</h2>
+    <p class="lead">La liberté d'opinion des agents publics est garantie. Mais sur leurs comptes personnels, ils restent tenus par leurs obligations. Et s'ils sont attaqués à cause de leurs fonctions, leur employeur doit les protéger.</p>
+    <span class="ref">Code général de la fonction publique (CGFP)</span>
+  </div>
+  <div class="grid g2">
+    <div class="flip reveal"><div class="flip-in"><div class="face front"><span class="num">01</span><h3>Le secret professionnel</h3><small>Retourner la carte</small></div><div class="face back">L'agent public est tenu au secret professionnel dans le respect des articles 226-13 et 226-14 du Code pénal. <span class="ref">CGFP, art. L121-6</span></div></div></div>
+    <div class="flip reveal" style="--d:.08s"><div class="flip-in"><div class="face front"><span class="num">02</span><h3>La discrétion professionnelle</h3><small>Retourner la carte</small></div><div class="face back">L'agent doit faire preuve de discrétion pour tous les faits, informations ou documents dont il a connaissance dans l'exercice ou à l'occasion de ses fonctions. <span class="ref">CGFP, art. L121-7</span></div></div></div>
+    <div class="flip reveal" style="--d:.16s"><div class="flip-in"><div class="face front"><span class="num">03</span><h3>Neutralité et réserve</h3><small>Retourner la carte</small></div><div class="face back">L'agent exerce ses fonctions dans le respect du principe de neutralité. Le devoir de réserve, issu de la jurisprudence, impose de la mesure dans l'expression publique. <span class="ref">CGFP, art. L121-2 ; service-public.fr</span></div></div></div>
+    <div class="flip reveal"><div class="flip-in"><div class="face front"><span class="num">04</span><h3>La protection fonctionnelle</h3><small>Retourner la carte</small></div><div class="face back">La collectivité est tenue de protéger l'agent contre notamment les violences, le harcèlement, les menaces, les injures et les diffamations dont il peut être victime à raison de ses fonctions. <span class="ref">CGFP, art. L134-1 et L134-5</span></div></div></div>
+  </div>
+</div></section>
+<section id="jeu"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 7</span>
+    <h2>Conforme ou pas ?</h2>
+    <p class="lead">Dix situations vécues sur les réseaux sociaux d'une collectivité. Qu'en dit le droit ?</p>
+  </div>
+  <div class="game reveal" id="game">
+    <div class="game-top"><span id="gCount">Affirmation 1 sur 10</span><span id="gScore">Bonnes réponses : 0</span></div>
+    <div class="stmt" id="gStmt" aria-live="polite"></div>
+    <div class="game-btns" role="group" aria-label="Votre réponse">
+      <button class="gbtn can" data-v="1"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Conforme</button>
+      <button class="gbtn cannot" data-v="0"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Pas conforme</button>
+    </div>
+    <div class="gfeed" id="gFeed" aria-live="polite"></div>
+    <button class="btn" id="gNext" style="display:none;margin-top:16px">Suivante</button>
+    <div class="piles">
+      <div class="pile can"><h4>Conforme</h4><div id="pileCan"></div></div>
+      <div class="pile cannot"><h4>Pas conforme</h4><div id="pileCannot"></div></div>
+    </div>
+  </div>
+</div></section>
+<section id="quiz"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 8</span>
+    <h2>Le quiz final</h2>
+    <p class="lead">Huit questions pour vérifier que tout est bien rentré.</p>
+  </div>
+  <div class="quiz reveal" id="quizBox" aria-live="polite"></div>
+</div></section>
+
+
+<footer id="sources"><div class="wrap">
+  <h2>Sources</h2>
+  <ol>
+    <li>Conseil d'État, avis n° 499924 du 26 mars 2025 (comptes de réseaux sociaux des collectivités et des élus) : <a href="https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-03-26/499924" target="_blank" rel="noopener">https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-03-26/499924</a></li>
+    <li>Loi n° 82-652 du 29 juillet 1982 sur la communication audiovisuelle, article 93-3, Légifrance : <a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000880222" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000880222</a></li>
+    <li>Conseil constitutionnel, décision n° 2011-164 QPC du 16 septembre 2011 : <a href="https://www.conseil-constitutionnel.fr/decision/2011/2011164QPC.htm" target="_blank" rel="noopener">https://www.conseil-constitutionnel.fr/decision/2011/2011164QPC.htm</a></li>
+    <li>Cour européenne des droits de l'homme, Grande Chambre, Sanchez c. France, 15 mai 2023 : <a href="https://www.echr.coe.int/fr/w/grand-chamber-judgment-concerning-france" target="_blank" rel="noopener">https://www.echr.coe.int/fr/w/grand-chamber-judgment-concerning-france</a></li>
+    <li>Cour de justice de l'Union européenne, communiqué n° 81/18, arrêt C-210/16 du 5 juin 2018 : <a href="https://curia.europa.eu/jcms/upload/docs/application/pdf/2018-06/cp180081fr.pdf" target="_blank" rel="noopener">https://curia.europa.eu/jcms/upload/docs/application/pdf/2018-06/cp180081fr.pdf</a></li>
+    <li>Code général des collectivités territoriales, article L2121-27-1, Légifrance : <a href="https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633</a></li>
+    <li>Assemblée nationale, réponse ministérielle n° 10303 (expression de l'opposition sur les réseaux sociaux) : <a href="https://questions.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE10303.pdf" target="_blank" rel="noopener">https://questions.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE10303.pdf</a></li>
+    <li>Conseil d'État, 14 avril 2022, n° 451097 (site internet de la commune et opposition) : <a href="https://www.conseil-etat.fr/fr/arianeweb/CE/analyse/2022-04-14/451097" target="_blank" rel="noopener">https://www.conseil-etat.fr/fr/arianeweb/CE/analyse/2022-04-14/451097</a></li>
+    <li>Loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, article 1-1, III, Légifrance : <a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000801164" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000801164</a></li>
+    <li>Décret n° 2007-1527 du 24 octobre 2007 relatif au droit de réponse en ligne, Légifrance : <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000428279" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000428279</a></li>
+    <li>Service-public.fr, « Devoirs de réserve, de discrétion, de neutralité et secret professionnels dans la fonction publique » : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F530" target="_blank" rel="noopener">https://www.service-public.gouv.fr/particuliers/vosdroits/F530</a></li>
+    <li>Service-public.fr, « Responsabilité des contenus publiés sur internet : quelles sont les règles ? » : <a href="https://www.service-public.gouv.fr/particuliers/actualites/A14112" target="_blank" rel="noopener">https://www.service-public.gouv.fr/particuliers/actualites/A14112</a></li>
+    <li>PHAROS, portail officiel de signalement des contenus illicites : <a href="https://www.internet-signalement.gouv.fr" target="_blank" rel="noopener">https://www.internet-signalement.gouv.fr</a></li>
+    <li>Préfecture de la Moselle, charte de modération de la page Facebook (2022) : <a href="https://www.moselle.gouv.fr/contenu/telechargement/25167/171570/file/Charte%20de%20mod%C3%A9ration%20et%20d%E2%80%99engagement%20de%20la%20page%20Facebook%20-%202022.pdf" target="_blank" rel="noopener">https://www.moselle.gouv.fr/contenu/telechargement/25167/171570/file/Charte%20de%20mod%C3%A9ration%20et%20d%E2%80%99engagement%20de%20la%20page%20Facebook%20-%202022.pdf</a></li>
+  </ol>
+
+  <details class="legal" id="mentions">
+    <summary>Mentions légales</summary>
+    <div class="legal-body">
+      <p><b>Éditeur et directeur de la publication :</b> Shams Guettaf, à titre non professionnel. Ses éléments d'identification personnelle ont été communiqués à l'hébergeur.</p>
+      <p><b>Hébergeur :</b> GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. <a href="https://pages.github.com" target="_blank" rel="noopener">pages.github.com</a></p>
+      <p><b>Données personnelles :</b> cette page ne collecte aucune donnée, ne dépose aucun cookie et ne charge aucune ressource extérieure. Les réponses aux jeux restent dans le navigateur. L'hébergeur indique que l'adresse IP des visiteurs d'un site GitHub Pages est enregistrée à des fins de sécurité (<a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">documentation GitHub Pages</a>).</p>
+      <p><b>Contenu :</b> document de sensibilisation, qui ne remplace ni les textes officiels ni l'avis d'un juriste. Seuls les textes publiés sur Légifrance font foi. Les liens externes relèvent de la responsabilité de leurs éditeurs.</p>
+      <p class="legal-ref">Mentions établies conformément à l'article 1er-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique.</p>
+    </div>
+  </details>
+
+  <div class="bottom">
+    <span>Document mis à jour le 1er décembre 2026 à partir des textes en vigueur à cette date.</span>
+    <a href="#" style="color:inherit">Retour en haut</a>
+  </div>
+</div></footer>
+
+<button id="toTop" aria-label="Retour en haut"><svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+const CFG={"words": ["sans faux pas", "en clair", "pour les collectivités", "pas à pas"], "orbit": [], "checkDone": "votre page est prête à être modérée.", "game": [{"s": "Laisser en ligne pendant des semaines un commentaire appelant à la haine, alors que le modérateur l'a vu.", "v": 0, "e": "La protection de l'article 93-3 suppose d'agir promptement pour retirer un message illicite dès qu'on en a connaissance. La CEDH a validé la condamnation d'un élu dans une situation de ce type (Sanchez c. France, 2023)."}, {"s": "Publier une charte de modération qui annonce une modération après la mise en ligne.", "v": 1, "e": "C'est une pratique de plusieurs services publics, comme la préfecture de la Moselle ou le département de la Manche."}, {"s": "Supprimer un commentaire qui publie l'adresse personnelle d'un agent.", "v": 1, "e": "Une adresse est une donnée personnelle. La collectivité est coresponsable des données sur sa page (CJUE, C-210/16) et doit protéger ses agents (CGFP, art. L134-5)."}, {"s": "Un agent publie sur son compte personnel un document interne non public de son service.", "v": 0, "e": "L'agent doit faire preuve de discrétion professionnelle pour les documents dont il a connaissance dans ses fonctions (CGFP, art. L121-7)."}, {"s": "Refuser l'insertion d'un droit de réponse envoyé quatre mois après la publication.", "v": 1, "e": "La demande doit être présentée au plus tard trois mois après la mise à disposition du message (LCEN, art. 1-1, III)."}, {"s": "Une commune de 5 000 habitants qui publie le bilan du mandat sur Facebook refuse tout espace à l'opposition.", "v": 0, "e": "Une page Facebook qui diffuse des informations sur les réalisations et la gestion du conseil municipal a été qualifiée de bulletin d'information générale (CGCT, art. L2121-27-1 ; CAA Lyon, 26 juin 2018)."}, {"s": "Accorder la protection fonctionnelle à un agent injurié sur les réseaux sociaux à cause de son travail.", "v": 1, "e": "La collectivité est tenue de protéger l'agent contre les injures et les diffamations dont il est victime à raison de ses fonctions (CGFP, art. L134-5)."}, {"s": "Considérer que le compte personnel du maire est un compte officiel de la commune.", "v": 0, "e": "Selon le Conseil d'État, un compte personnel, même s'il affiche le mandat de l'élu, ne participe pas au service public de l'information locale (avis n° 499924, 2025)."}, {"s": "Faire une capture d'écran d'un message menaçant avant de le retirer, puis le signaler sur PHAROS.", "v": 1, "e": "Conserver la preuve permet le signalement et la plainte. PHAROS reçoit les signalements de contenus illicites publics (service-public.fr)."}, {"s": "Exiger que la réponse d'une personne mise en cause soit plus courte que le message qui la visait.", "v": 0, "e": "La réponse est limitée à la longueur du message qui l'a provoquée, dans la limite de 200 lignes (décret n° 2007-1527, art. 3)."}], "quiz": [{"q": "Selon le Conseil d'État, le compte institutionnel d'une collectivité sur un réseau social :", "o": ["Participe au service public de l'information locale", "Est un compte privé comme un autre", "N'est soumis à aucune règle"], "a": 0, "e": "Avis n° 499924 du 26 mars 2025."}, {"q": "Le compte personnel d'un maire qui affiche son mandat est :", "o": ["Un compte officiel de la commune", "Un compte personnel qui ne relève pas du service public", "Interdit"], "a": 1, "e": "Même s'il mentionne le mandat, il ne participe pas au service public de l'information locale (CE, 2025)."}, {"q": "Pour être protégé, le modérateur qui découvre un message illicite doit :", "o": ["Le retirer promptement", "Attendre une décision de justice", "Répondre à son auteur"], "a": 0, "e": "Article 93-3 de la loi du 29 juillet 1982."}, {"q": "Avec qui l'administrateur d'une page Facebook est-il responsable des données des visiteurs ?", "o": ["Avec personne", "Conjointement avec Facebook", "Avec la CNIL"], "a": 1, "e": "CJUE, 5 juin 2018, C-210/16."}, {"q": "Le délai pour demander un droit de réponse en ligne est de :", "o": ["Huit jours", "Trois mois", "Un an"], "a": 1, "e": "LCEN, article 1-1, III (ancien article 6, IV)."}, {"q": "Quel réseau le juge a-t-il jugé techniquement inadapté à un espace pour l'opposition ?", "o": ["Le site internet", "La page Facebook", "Le compte X (Twitter)"], "a": 2, "e": "TA Cergy-Pontoise, 13 décembre 2018."}, {"q": "Un agent injurié en ligne à cause de ses fonctions peut demander :", "o": ["La protection fonctionnelle", "Une prime", "Rien du tout"], "a": 0, "e": "CGFP, articles L134-1 et L134-5."}, {"q": "Où signaler un contenu illicite public en ligne ?", "o": ["Sur internet-signalement.gouv.fr (PHAROS)", "Uniquement à la mairie", "Nulle part"], "a": 0, "e": "Plateforme du ministère de l'Intérieur (service-public.fr)."}], "quizPerfect": "Sans faute. Vos réseaux sont entre de bonnes mains."};
+
+function EXTRA(){
+  const t=document.getElementById('cmT'),o=document.getElementById('cmOut');
+  if(!t)return;
+  const R={
+    critique:['Une critique n\'est pas illicite en soi','<li>Aucun texte n\'oblige à retirer une critique de l\'action publique.</li><li>Une charte de modération publiée fixe les règles applicables à tous.</li>','Pratique de services publics (préfecture de la Moselle, département de la Manche)'],
+    injure:['Retirer promptement et protéger','<li>Retirer le message dès qu\'on en a connaissance, après une capture d\'écran.</li><li>La collectivité est tenue de protéger l\'agent ou l\'élu visé à raison de ses fonctions.</li>','Loi du 29 juillet 1982, art. 93-3 ; CGFP, art. L134-5'],
+    haine:['Retirer promptement et signaler','<li>Retirer le message dès qu\'on en a connaissance, après une capture d\'écran.</li><li>Le signaler sur internet-signalement.gouv.fr (PHAROS).</li><li>Un élu a été condamné pour ne pas avoir retiré de tels commentaires.</li>','Loi du 29 juillet 1982, art. 93-3 ; CEDH, Sanchez c. France, 2023'],
+    perso:['Masquer ou supprimer les données','<li>Une adresse ou un numéro de téléphone sont des données personnelles.</li><li>La collectivité est coresponsable, avec la plateforme, des données traitées sur sa page.</li>','RGPD, art. 4 ; CJUE, 5 juin 2018, C-210/16'],
+    menace:['Conserver la preuve, signaler, protéger','<li>Faire une capture d\'écran, puis retirer le message.</li><li>Le signaler sur PHAROS ; la victime peut porter plainte.</li><li>Si un agent est visé à raison de ses fonctions, la protection fonctionnelle s\'applique.</li>','Service-public.fr ; CGFP, art. L134-5']
+  };
+  const run=()=>{const r=R[t.value];o.innerHTML='<b>'+r[0]+'</b><ul>'+r[1]+'</ul><span class="ref">'+r[2]+'</span>'};
+  t.onchange=run;run();
+}
+
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Titre tapé à la machine
+const words=CFG.words;
+let wi=0,ci=0,del=false;const typed=$('#typed');
+(function type(){const w=words[wi];typed.textContent=w.slice(0,ci);
+  if(!del&&ci<w.length){ci++;setTimeout(type,70)}
+  else if(!del){del=true;setTimeout(type,1800)}
+  else if(ci>0){ci--;setTimeout(type,35)}
+  else{del=false;wi=(wi+1)%words.length;setTimeout(type,300)}})();
+
+// Pluie de bits
+const bits=$('#bits');
+for(let i=0;i<34;i++){const s=document.createElement('span');s.className='bit';
+  s.textContent=Math.random()>.5?'1':'0';s.style.left=Math.random()*100+'%';
+  s.style.fontSize=(10+Math.random()*18)+'px';s.style.animationDuration=(6+Math.random()*10)+'s';
+  s.style.animationDelay=(-Math.random()*12)+'s';bits.appendChild(s)}
+
+// Satellites de l'orbite, placés en cercle
+(function(){const ring=$('.ring');if(!ring)return;ring.innerHTML='';
+  CFG.orbit.forEach((t,i)=>{
+    const a=i*Math.PI/2-Math.PI/2,r=44;const d=document.createElement('div');d.className='sat';
+    d.style.left=(50+r*Math.cos(a))+'%';d.style.top=(50+r*Math.sin(a))+'%';
+    d.innerHTML='<span>'+t+'</span>';ring.appendChild(d)})})();
+
+// Défilement : barre, menu actif, bouton haut, parcours
+const bar=$('#progress'),toTop=$('#toTop'),navLinks=$$('nav a');
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  toTop.classList.toggle('show',h.scrollTop>600);
+  let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});
+  navLinks.forEach((a,i)=>a.classList.toggle('active',i===cur));
+  if(!$('#path'))return;const p=$('#path').getBoundingClientRect(),vh=innerHeight;
+  const ratio=Math.min(1,Math.max(0,(vh*.6-p.top)/p.height));
+  $('#pathFill').style.height=(ratio*100)+'%';
+  $$('#path .step').forEach(st=>st.classList.toggle('lit',st.getBoundingClientRect().top<vh*.6))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$$('a[href="#mentions"]').forEach(a=>a.addEventListener('click',()=>$('#mentions').open=true));
+
+// Apparition au défilement, compteurs, barres
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  e.target.classList.add('on');
+  e.target.querySelectorAll('.counter').forEach(countUp);
+  e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+  io.unobserve(e.target)}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to;let n=0;
+  const t=setInterval(()=>{n++;el.textContent=n;if(n>=to)clearInterval(t)},60)}
+
+// Inclinaison 3D au survol
+if(!reduce)$$('.tilt').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(700px) rotateX(${-y*8}deg) rotateY(${x*8}deg) translateY(-4px)`});
+  c.addEventListener('mouseleave',()=>c.style.transform='')});
+
+// Effet d'onde sur les boutons
+document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;
+  const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='ripple';
+  const d=Math.max(r.width,r.height);s.style.width=s.style.height=d+'px';
+  s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s);setTimeout(()=>s.remove(),650)});
+
+// Détecteur, cartes, accordéon
+$$('.chip').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
+$$('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('turned')));
+$$('.right button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+
+
+// Accessibilité clavier et lecteurs d'écran
+function activable(el,role,onAct){el.setAttribute('tabindex','0');el.setAttribute('role',role);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onAct()}})}
+$$('.chip').forEach(c=>{const ans=c.querySelector('.ans');ans.id=ans.id||('ans'+Math.random().toString(36).slice(2));
+  c.setAttribute('aria-expanded','false');c.setAttribute('aria-controls',ans.id);
+  activable(c,'button',()=>c.click());
+  new MutationObserver(()=>c.setAttribute('aria-expanded',c.classList.contains('open'))).observe(c,{attributes:true,attributeFilter:['class']})});
+$$('.flip').forEach(f=>{const fr=f.querySelector('.front'),bk=f.querySelector('.back');
+  f.setAttribute('aria-label',fr.querySelector('h3').textContent+' : retourner la carte');
+  const sync=()=>{const t=f.classList.contains('turned');f.setAttribute('aria-pressed',t);fr.setAttribute('aria-hidden',t);bk.setAttribute('aria-hidden',!t);bk.setAttribute('aria-live','polite')};
+  activable(f,'button',()=>f.click());sync();
+  new MutationObserver(sync).observe(f,{attributes:true,attributeFilter:['class']})});
+$$('#check .item').forEach(i=>{i.setAttribute('aria-checked','false');
+  i.setAttribute('aria-label',i.querySelector('h3').textContent);
+  activable(i,'checkbox',()=>i.click());
+  new MutationObserver(()=>i.setAttribute('aria-checked',i.classList.contains('done'))).observe(i,{attributes:true,attributeFilter:['class']})});
+$$('.right button').forEach(b=>{const body=b.nextElementSibling;body.id='r'+Math.random().toString(36).slice(2);
+  b.setAttribute('aria-controls',body.id);b.setAttribute('aria-expanded','false');
+  b.querySelector('.plus').setAttribute('aria-hidden','true');
+  b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.parentElement.classList.contains('open')))});
+$$('.ring,.orbit-zone').forEach(e=>e.setAttribute('aria-hidden','true'));
+
+// Check-list
+const items=$$('#check .item');
+items.forEach(i=>i.addEventListener('click',()=>{i.classList.toggle('done');
+  const p=Math.round(items.filter(x=>x.classList.contains('done')).length/items.length*100);
+  $('#meterBar').style.width=p+'%';
+  $('#meterLabel').textContent=p+' % de la check-list cochée'+(p===100?' : '+CFG.checkDone:'')}));
+
+// Jeu peut / ne peut pas
+const G=CFG.game||[];
+let gi=0,gs=0;
+function gRender(){const it=G[gi];$('#gCount').textContent=`Affirmation ${gi+1} sur ${G.length}`;
+  const st=$('#gStmt');st.classList.add('out');
+  setTimeout(()=>{st.textContent=it.s;st.classList.remove('out')},200);
+  $$('.gbtn').forEach(b=>b.disabled=false);$('#gFeed').className='gfeed';$('#gNext').style.display='none'}
+if(G.length){$$('.gbtn').forEach(b=>b.addEventListener('click',()=>{const it=G[gi],ok=(+b.dataset.v===it.v);
+  if(ok)gs++;$('#gScore').textContent='Bonnes réponses : '+gs;
+  $$('.gbtn').forEach(x=>x.disabled=true);
+  const f=$('#gFeed');f.innerHTML=(ok?'<b>Bien vu.</b> ':'<b>Raté.</b> ')+it.e;f.className='gfeed show';
+  const d=document.createElement('div');d.textContent=it.s;$(it.v?'#pileCan':'#pileCannot').appendChild(d);
+  const n=$('#gNext');n.style.display='inline-flex';setTimeout(()=>n.focus(),50);
+  if(gi===G.length-1){n.textContent='Rejouer';n.onclick=()=>{gi=0;gs=0;$('#gScore').textContent='Bonnes réponses : 0';$('#pileCan').innerHTML='';$('#pileCannot').innerHTML='';n.textContent='Suivante';gRender()}}
+  else n.onclick=()=>{gi++;gRender();setTimeout(()=>$('.gbtn.can').focus(),250)}}));
+gRender();}
+
+// Quiz final
+const Q=CFG.quiz;
+let qi=0,score=0;const box=$('#quizBox');
+function confetti(){const c=['#e4572e','#f3a712','#1b998b','#14213d'];
+  for(let i=0;i<60;i++){const s=document.createElement('span');s.className='confetti';
+    s.style.left=Math.random()*100+'%';s.style.background=c[i%4];s.style.animationDelay=Math.random()*.6+'s';
+    box.appendChild(s);setTimeout(()=>s.remove(),3400)}}
+function render(){
+  if(qi>=Q.length){box.innerHTML=`<div class="score"><div class="big">${score}/${Q.length}</div><p>${score===Q.length?CFG.quizPerfect:score>=Q.length-2?"Très bien, les bases sont solides.":"Un petit tour dans les chapitres et ce sera parfait."}</p><button class="btn" id="replay">Rejouer</button></div>`;
+    $('#replay').onclick=()=>{qi=0;score=0;render()};if(score>=Q.length-2&&!reduce)confetti();return}
+  const it=Q[qi];
+  box.innerHTML=`<div class="q-head"><span>Question ${qi+1} sur ${Q.length}</span><span>Score : ${score}</span></div><div class="q-bar"><i style="width:${qi/Q.length*100}%"></i></div><div class="q-text">${it.q}</div><div class="opts">${it.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div class="explain"></div><button class="btn" style="display:none">Question suivante</button>`;
+  box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const i=+b.dataset.i;box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    box.querySelectorAll('.opt')[it.a].classList.add('good');
+    if(i===it.a)score++;else b.classList.add('bad');
+    const ex=box.querySelector('.explain');ex.className='explain show';ex.innerHTML=(i===it.a?'<b>Exact.</b> ':'<b>Pas tout à fait.</b> ')+it.e;
+    const n=box.querySelector('.btn');n.style.display='inline-flex';n.onclick=()=>{qi++;render();const f=box.querySelector('.opt');if(f)f.focus()};n.focus()}))}
+render();
+
+if(window.EXTRA)EXTRA();
+
+</script>
+</body>
+</html>
